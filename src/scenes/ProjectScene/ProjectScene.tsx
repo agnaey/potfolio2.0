@@ -321,6 +321,7 @@ export function ProjectScene({
           dpr={isMobile ? [1, 1.25] : [1, 1.5]}
           camera={{ position: [0, 0.35, isMobile ? 16.5 : 10.8], fov: 48 }}
           gl={{ antialias: !isMobile }}
+          style={{ touchAction: 'pan-y' }}
         >
           <color attach="background" args={['#07090d']} />
           <fog attach="fog" args={['#07090d', 10, 26]} />

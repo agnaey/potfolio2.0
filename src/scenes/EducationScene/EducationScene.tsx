@@ -158,10 +158,12 @@ function TimelineCameraRig({
   items,
   activeId,
   isMobile,
+  panOffsetRef,
 }: {
   items: EducationItem[];
   activeId: string;
   isMobile: boolean;
+  panOffsetRef: React.MutableRefObject<number>;
 }) {
   const targetPos = useRef(new THREE.Vector3(0, 0.5, 7.6));
   const targetLook = useRef(new THREE.Vector3(0, 0.1, 0));
@@ -172,11 +174,15 @@ function TimelineCameraRig({
     const activePos = nodePositions[idx >= 0 ? idx : 0];
 
     targetPos.current.set(
-      activePos[0] * 0.72 + state.pointer.x * 0.25,
+      activePos[0] * 0.72 + state.pointer.x * 0.3 + panOffsetRef.current,
       activePos[1] + 0.35 + state.pointer.y * 0.15,
       isMobile ? 8.8 : 7.0
     );
-    targetLook.current.set(activePos[0] * 0.8, activePos[1] + 0.1, activePos[2]);
+    targetLook.current.set(
+      activePos[0] * 0.8 + panOffsetRef.current * 0.6,
+      activePos[1] + 0.1,
+      activePos[2]
+    );
 
     state.camera.position.lerp(targetPos.current, 0.038);
     currentLook.current.lerp(targetLook.current, 0.048);
@@ -195,22 +201,47 @@ export function EducationScene({
   reducedMotion,
 }: EducationSceneProps) {
   const { ref, inView } = useSceneInView();
+  const panOffsetRef = useRef(0);
+  const dragStartX = useRef<number | null>(null);
 
   if (!webglSupported) {
     return null;
   }
 
-  // Chronological left-to-right order (2019-2021 -> 2021-2024 -> 2024-2025)
+  // Chronological left-to-right order
   const chronological = [...items].reverse();
 
   return (
     <SceneErrorBoundary fallback={null}>
-      <div ref={ref} className="relative h-[340px] sm:h-[400px] w-full rounded-2xl border border-slate-300/15 bg-[#07090d]/85 overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.6)]">
+      <div
+        ref={ref}
+        onPointerDown={(e) => {
+          dragStartX.current = e.clientX;
+        }}
+        onPointerMove={(e) => {
+          if (dragStartX.current === null) return;
+          const dx = e.clientX - dragStartX.current;
+          dragStartX.current = e.clientX;
+          panOffsetRef.current = THREE.MathUtils.clamp(
+            panOffsetRef.current - dx * 0.015,
+            -4.5,
+            4.5
+          );
+        }}
+        onPointerUp={() => {
+          dragStartX.current = null;
+        }}
+        onPointerLeave={() => {
+          dragStartX.current = null;
+        }}
+        className="relative h-[340px] sm:h-[400px] w-full rounded-2xl border border-slate-300/15 bg-[#07090d]/85 overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.6)]"
+      >
         <Canvas
           frameloop={inView ? 'always' : 'demand'}
           dpr={isMobile ? [1, 1.25] : [1, 1.5]}
           camera={{ position: [0, 0.5, isMobile ? 8.8 : 7.0], fov: 44 }}
           gl={{ antialias: !isMobile }}
+          style={{ touchAction: 'pan-y' }}
         >
           <color attach="background" args={['#07090d']} />
           <fog attach="fog" args={['#07090d', 8, 22]} />
@@ -222,6 +253,7 @@ export function EducationScene({
             items={chronological}
             activeId={activeId}
             isMobile={isMobile}
+            panOffsetRef={panOffsetRef}
           />
 
           {/* Connected Structural Spine */}

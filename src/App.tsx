@@ -1,20 +1,15 @@
-import { lazy, Suspense, useCallback, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { Loader } from './components/Loader/Loader';
 import { Navigation } from './components/Navigation/Navigation';
 import { Hero } from './components/Hero/Hero';
 import { About } from './components/About/About';
 import { Skills } from './components/Skills/Skills';
 import { Education } from './components/Education/Education';
+import { Projects } from './components/Projects/Projects';
 import { Contact } from './components/Contact/Contact';
 import { MainScene } from './scenes/MainScene/MainScene';
 import { useCapabilities } from './hooks/useCapabilities';
 import { profileConfig } from './data/profile';
-
-const Projects = lazy(() =>
-  import('./components/Projects/Projects').then((mod) => ({
-    default: mod.Projects,
-  }))
-);
 
 export function App() {
   const { webglSupported, isMobile, prefersReducedMotion } = useCapabilities();
@@ -56,21 +51,11 @@ export function App() {
           reducedMotion={prefersReducedMotion}
         />
 
-        <Suspense
-          fallback={
-            <section id="projects" className="py-24 px-6 lg:px-10">
-              <div className="mx-auto max-w-7xl text-sm font-mono-tech tracking-[0.2em] text-slate-400 uppercase">
-                Loading 3D Exhibition...
-              </div>
-            </section>
-          }
-        >
-          <Projects
-            webglSupported={webglSupported}
-            isMobile={isMobile}
-            reducedMotion={prefersReducedMotion}
-          />
-        </Suspense>
+        <Projects
+          webglSupported={webglSupported}
+          isMobile={isMobile}
+          reducedMotion={prefersReducedMotion}
+        />
 
         <Contact />
       </main>

@@ -200,9 +200,11 @@ function SkillNode({
 function EcosystemCamera({
   activeCategory,
   isMobile,
+  panOffsetRef,
 }: {
   activeCategory: SkillCategory | 'All';
   isMobile: boolean;
+  panOffsetRef: React.MutableRefObject<number>;
 }) {
   const targetPos = useRef(new THREE.Vector3(0, 0, 9.2));
   const targetLook = useRef(new THREE.Vector3(0, -0.2, 0));
@@ -211,14 +213,14 @@ function EcosystemCamera({
   useFrame((state) => {
     if (activeCategory === 'All') {
       targetPos.current.set(
-        state.pointer.x * 0.4,
-        0 + state.pointer.y * 0.2,
+        state.pointer.x * 0.45 + panOffsetRef.current,
+        0 + state.pointer.y * 0.25,
         isMobile ? 16.2 : 11.8
       );
-      targetLook.current.set(0, 0, 0);
+      targetLook.current.set(panOffsetRef.current * 0.4, 0, 0);
     } else {
       const [ax, ay, az] = categoryAnchors[activeCategory];
-      targetPos.current.set(ax * 0.78, ay * 0.78 + 0.1, isMobile ? 8.2 : 6.4);
+      targetPos.current.set(ax * 0.78 + panOffsetRef.current * 0.5, ay * 0.78 + 0.1, isMobile ? 8.2 : 6.4);
       targetLook.current.set(ax, ay, az);
     }
 
@@ -241,6 +243,8 @@ export function SkillsScene({
 }: SkillsSceneProps) {
   const nodePositions = useMemo(() => computeNodePositions(skills), [skills]);
   const { ref, inView } = useSceneInView();
+  const panOffsetRef = useRef(0);
+  const dragStartX = useRef<number | null>(null);
 
   if (!webglSupported) {
     return null;
@@ -248,12 +252,35 @@ export function SkillsScene({
 
   return (
     <SceneErrorBoundary fallback={null}>
-      <div ref={ref} className="relative h-[420px] sm:h-[520px] w-full rounded-2xl border border-slate-300/15 bg-[#07090d]/85 overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.6)]">
+      <div
+        ref={ref}
+        onPointerDown={(e) => {
+          dragStartX.current = e.clientX;
+        }}
+        onPointerMove={(e) => {
+          if (dragStartX.current === null) return;
+          const dx = e.clientX - dragStartX.current;
+          dragStartX.current = e.clientX;
+          panOffsetRef.current = THREE.MathUtils.clamp(
+            panOffsetRef.current - dx * 0.015,
+            -3.5,
+            3.5
+          );
+        }}
+        onPointerUp={() => {
+          dragStartX.current = null;
+        }}
+        onPointerLeave={() => {
+          dragStartX.current = null;
+        }}
+        className="relative h-[420px] sm:h-[520px] w-full rounded-2xl border border-slate-300/15 bg-[#07090d]/85 overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.6)]"
+      >
         <Canvas
           frameloop={inView ? 'always' : 'demand'}
           dpr={isMobile ? [1, 1.25] : [1, 1.5]}
           camera={{ position: [0, 0, isMobile ? 16.2 : 11.8], fov: 46 }}
           gl={{ antialias: !isMobile }}
+          style={{ touchAction: 'pan-y' }}
         >
           <color attach="background" args={['#07090d']} />
           <fog attach="fog" args={['#07090d', 10, 26]} />
@@ -261,7 +288,11 @@ export function SkillsScene({
           <directionalLight position={[6, 8, 6]} intensity={1.8} color="#f8fafc" />
           <directionalLight position={[-6, -4, 4]} intensity={0.95} color="#38bdf8" />
 
-          <EcosystemCamera activeCategory={activeCategory} isMobile={isMobile} />
+          <EcosystemCamera
+            activeCategory={activeCategory}
+            isMobile={isMobile}
+            panOffsetRef={panOffsetRef}
+          />
 
           {/* Category Cluster Hubs & Connection Lines */}
           {skillCategories.map((cat) => {

@@ -67,7 +67,7 @@ export function Skills({
           ease: 'power2.out',
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: 'top 76%',
+            start: 'top 90%',
             end: 'bottom top',
             toggleActions: 'play none none reset',
           },

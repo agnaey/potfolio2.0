@@ -121,6 +121,7 @@ export function HeroScene({
           dpr={isMobile ? [1, 1.25] : [1, 1.5]}
           camera={{ position: [0, 0, 5.4], fov: 42 }}
           gl={{ alpha: true, antialias: !isMobile }}
+          style={{ touchAction: 'pan-y' }}
         >
           <HeroSculpture reducedMotion={reducedMotion} />
         </Canvas>
