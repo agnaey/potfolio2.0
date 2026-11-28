@@ -448,10 +448,10 @@ export function MainScene({
     >
       <div className="fixed inset-0 z-0 pointer-events-none" aria-hidden="true">
         <Canvas
-          dpr={isMobile ? [1, 1.2] : [1, 1.6]}
+          dpr={isMobile ? [1, 2] : [1, 1.6]}
           camera={{ position: [0, 0.7, isMobile ? 10.6 : 8.6], fov: isMobile ? 52 : 45, near: 0.1, far: 80 }}
           gl={{
-            antialias: !isMobile,
+            antialias: true,
             powerPreference: 'high-performance',
             toneMapping: THREE.ACESFilmicToneMapping,
             toneMappingExposure: 1.12,

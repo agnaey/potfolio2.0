@@ -238,9 +238,9 @@ export function EducationScene({
       >
         <Canvas
           frameloop={inView ? 'always' : 'demand'}
-          dpr={isMobile ? [1, 1.25] : [1, 1.5]}
+          dpr={isMobile ? [1, 2] : [1, 1.5]}
           camera={{ position: [0, 0.5, isMobile ? 8.8 : 7.0], fov: 44 }}
-          gl={{ alpha: true, antialias: !isMobile }}
+          gl={{ alpha: true, antialias: true }}
           style={{ touchAction: 'pan-y' }}
         >
           <ambientLight intensity={0.55} />

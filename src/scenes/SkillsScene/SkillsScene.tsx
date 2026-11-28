@@ -277,9 +277,9 @@ export function SkillsScene({
       >
         <Canvas
           frameloop={inView ? 'always' : 'demand'}
-          dpr={isMobile ? [1, 1.2] : [1, 1.5]}
+          dpr={isMobile ? [1, 2] : [1, 1.5]}
           camera={{ position: [0, 0, isMobile ? 19.5 : 11.8], fov: isMobile ? 50 : 46 }}
-          gl={{ alpha: true, antialias: !isMobile }}
+          gl={{ alpha: true, antialias: true }}
           style={{ touchAction: 'pan-y' }}
         >
           <ambientLight intensity={0.55} />

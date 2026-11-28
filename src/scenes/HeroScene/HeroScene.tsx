@@ -353,14 +353,14 @@ export function HeroScene({
       <div ref={ref} className="h-full w-full">
         <Canvas
           frameloop={inView ? 'always' : 'demand'}
-          dpr={isMobile ? [1, 1.25] : [1, 1.6]}
+          dpr={isMobile ? [1, 2] : [1, 1.6]}
           camera={{ position: [0, 0.48, 6.2], fov: 36 }}
           eventSource={
             eventSource?.current ? eventSource.current : undefined
           }
           gl={{
             alpha: true,
-            antialias: !isMobile,
+            antialias: true,
             toneMapping: THREE.ACESFilmicToneMapping,
             toneMappingExposure: 1.12,
           }}
