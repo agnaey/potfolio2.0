@@ -152,13 +152,13 @@ function ExhibitionStructure({
 
         {project.exhibitionType === 'universe-core' && (
           <group>
-            {/* Orbital Chrome Rings */}
-            <mesh position={[0, 0, -0.1]} rotation={[0.35, 0.2, 0]}>
-              <torusGeometry args={[1.55, 0.03, 16, 64]} />
-              <meshStandardMaterial color="#38bdf8" metalness={0.92} roughness={0.18} emissive="#38bdf8" emissiveIntensity={0.25} />
+            {/* Compact Orbital Chrome Rings behind frame */}
+            <mesh position={[0, 0, -0.18]} rotation={[0.25, 0.15, 0]}>
+              <torusGeometry args={[1.22, 0.022, 16, 64]} />
+              <meshStandardMaterial color="#38bdf8" metalness={0.92} roughness={0.18} emissive="#38bdf8" emissiveIntensity={0.22} />
             </mesh>
-            <mesh position={[0, 0, -0.1]} rotation={[-0.4, -0.25, 0]}>
-              <torusGeometry args={[1.75, 0.02, 16, 64]} />
+            <mesh position={[0, 0, -0.22]} rotation={[-0.3, -0.2, 0]}>
+              <torusGeometry args={[1.38, 0.016, 16, 64]} />
               <meshStandardMaterial color="#cbd5e1" metalness={0.95} roughness={0.15} />
             </mesh>
           </group>
@@ -315,17 +315,15 @@ export function ProjectScene({
 
   return (
     <SceneErrorBoundary fallback={null}>
-      <div ref={ref} className="h-[340px] sm:h-[420px] lg:h-[480px] w-full rounded-2xl border border-slate-300/15 bg-[#07090d]/80 overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.6)]">
+      <div ref={ref} className="h-[340px] sm:h-[420px] lg:h-[480px] w-full rounded-2xl border border-slate-300/15 bg-[#07090d]/35 backdrop-blur-[2px] overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
         <Canvas
           frameloop={inView ? 'always' : 'demand'}
           dpr={isMobile ? [1, 1.25] : [1, 1.5]}
           camera={{ position: [0, 0.35, isMobile ? 16.5 : 10.8], fov: 48 }}
-          gl={{ antialias: !isMobile }}
+          gl={{ alpha: true, antialias: !isMobile }}
           style={{ touchAction: 'pan-y' }}
         >
-          <color attach="background" args={['#07090d']} />
-          <fog attach="fog" args={['#07090d', 10, 26]} />
-          <ambientLight intensity={0.55} />
+          <ambientLight intensity={0.6} />
           <directionalLight position={[5, 8, 6]} intensity={1.8} color="#f8fafc" />
           <directionalLight position={[-6, 3, 4]} intensity={0.9} color="#38bdf8" />
 

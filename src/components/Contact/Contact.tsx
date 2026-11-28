@@ -98,7 +98,7 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" ref={sectionRef} className="relative py-24 sm:py-32 px-6 lg:px-10">
+    <section id="contact" ref={sectionRef} className="relative py-16 sm:py-28 px-5 sm:px-6 lg:px-10">
       <div className="mx-auto max-w-7xl">
         <div className="contact-reveal mb-12 space-y-4">
           <span className="font-mono-tech text-xs tracking-[0.26em] text-[#38bdf8] uppercase">

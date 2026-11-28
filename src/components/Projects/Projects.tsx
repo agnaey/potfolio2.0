@@ -56,7 +56,7 @@ export function Projects({
   }, [reducedMotion]);
 
   return (
-    <section id="projects" ref={sectionRef} className="relative py-24 sm:py-32 px-6 lg:px-10">
+    <section id="projects" ref={sectionRef} className="relative py-16 sm:py-28 px-5 sm:px-6 lg:px-10">
       <div className="mx-auto max-w-7xl space-y-10">
         {/* Section Header */}
         <div className="projects-reveal flex flex-wrap items-end justify-between gap-6">

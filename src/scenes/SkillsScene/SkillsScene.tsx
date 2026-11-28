@@ -215,7 +215,7 @@ function EcosystemCamera({
       targetPos.current.set(
         state.pointer.x * 0.45 + panOffsetRef.current,
         0 + state.pointer.y * 0.25,
-        isMobile ? 16.2 : 11.8
+        isMobile ? 19.5 : 11.8
       );
       targetLook.current.set(panOffsetRef.current * 0.4, 0, 0);
     } else {
@@ -273,18 +273,16 @@ export function SkillsScene({
         onPointerLeave={() => {
           dragStartX.current = null;
         }}
-        className="relative h-[420px] sm:h-[520px] w-full rounded-2xl border border-slate-300/15 bg-[#07090d]/85 overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.6)]"
+        className="relative h-[380px] sm:h-[520px] w-full rounded-2xl border border-slate-300/15 bg-[#07090d]/35 backdrop-blur-[2px] overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.45)]"
       >
         <Canvas
           frameloop={inView ? 'always' : 'demand'}
-          dpr={isMobile ? [1, 1.25] : [1, 1.5]}
-          camera={{ position: [0, 0, isMobile ? 16.2 : 11.8], fov: 46 }}
-          gl={{ antialias: !isMobile }}
+          dpr={isMobile ? [1, 1.2] : [1, 1.5]}
+          camera={{ position: [0, 0, isMobile ? 19.5 : 11.8], fov: isMobile ? 50 : 46 }}
+          gl={{ alpha: true, antialias: !isMobile }}
           style={{ touchAction: 'pan-y' }}
         >
-          <color attach="background" args={['#07090d']} />
-          <fog attach="fog" args={['#07090d', 10, 26]} />
-          <ambientLight intensity={0.5} />
+          <ambientLight intensity={0.55} />
           <directionalLight position={[6, 8, 6]} intensity={1.8} color="#f8fafc" />
           <directionalLight position={[-6, -4, 4]} intensity={0.95} color="#38bdf8" />
 

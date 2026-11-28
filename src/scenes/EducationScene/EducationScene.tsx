@@ -234,18 +234,16 @@ export function EducationScene({
         onPointerLeave={() => {
           dragStartX.current = null;
         }}
-        className="relative h-[340px] sm:h-[400px] w-full rounded-2xl border border-slate-300/15 bg-[#07090d]/85 overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.6)]"
+        className="relative h-[340px] sm:h-[400px] w-full rounded-2xl border border-slate-300/15 bg-[#07090d]/35 backdrop-blur-[2px] overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.45)]"
       >
         <Canvas
           frameloop={inView ? 'always' : 'demand'}
           dpr={isMobile ? [1, 1.25] : [1, 1.5]}
           camera={{ position: [0, 0.5, isMobile ? 8.8 : 7.0], fov: 44 }}
-          gl={{ antialias: !isMobile }}
+          gl={{ alpha: true, antialias: !isMobile }}
           style={{ touchAction: 'pan-y' }}
         >
-          <color attach="background" args={['#07090d']} />
-          <fog attach="fog" args={['#07090d', 8, 22]} />
-          <ambientLight intensity={0.5} />
+          <ambientLight intensity={0.55} />
           <directionalLight position={[5, 8, 6]} intensity={1.8} color="#f8fafc" />
           <directionalLight position={[-6, 2, 4]} intensity={0.9} color="#38bdf8" />
 

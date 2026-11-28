@@ -38,7 +38,7 @@ export function About({ reducedMotion }: { reducedMotion: boolean }) {
   const pillarIcons = [Code2, Database, Layers];
 
   return (
-    <section id="about" ref={sectionRef} className="relative py-24 sm:py-32 px-6 lg:px-10">
+    <section id="about" ref={sectionRef} className="relative py-16 sm:py-28 px-5 sm:px-6 lg:px-10">
       <div className="mx-auto max-w-7xl">
         <div className="about-animate mb-12 flex flex-col gap-3">
           <span className="font-mono-tech text-xs tracking-[0.26em] text-[#38bdf8] uppercase">

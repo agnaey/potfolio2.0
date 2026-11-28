@@ -18,7 +18,7 @@ export function Education({
   const [activeId, setActiveId] = useState<string>(educationData[0].id);
 
   return (
-    <section id="education" className="relative py-24 sm:py-32 px-6 lg:px-10">
+    <section id="education" className="relative py-16 sm:py-28 px-5 sm:px-6 lg:px-10">
       <div className="mx-auto max-w-7xl space-y-10">
         <div className="flex flex-col gap-3">
           <span className="font-mono-tech text-xs tracking-[0.26em] text-[#38bdf8] uppercase">

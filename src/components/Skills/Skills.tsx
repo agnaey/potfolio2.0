@@ -83,7 +83,7 @@ export function Skills({
       : skillCategories.filter((c) => c === activeCategory);
 
   return (
-    <section id="skills" ref={sectionRef} className="relative py-24 sm:py-32 px-6 lg:px-10">
+    <section id="skills" ref={sectionRef} className="relative py-16 sm:py-28 px-5 sm:px-6 lg:px-10">
       <div className="mx-auto max-w-7xl space-y-10">
         <div className="skills-reveal flex flex-wrap items-end justify-between gap-6">
           <div className="flex flex-col gap-3">
