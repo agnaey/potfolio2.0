@@ -234,11 +234,11 @@ export function EducationScene({
         onPointerLeave={() => {
           dragStartX.current = null;
         }}
-        className="relative h-[340px] sm:h-[400px] w-full rounded-2xl border border-slate-300/15 bg-[#07090d]/35 backdrop-blur-[2px] overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.45)]"
+        className="relative h-[340px] sm:h-[400px] w-full rounded-2xl border border-slate-300/15 bg-[#07090d]/45 overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.45)]"
       >
         <Canvas
           frameloop={inView ? 'always' : 'demand'}
-          dpr={isMobile ? [1, 2] : [1, 1.5]}
+          dpr={isMobile ? [1, 1.5] : [1, 1.5]}
           camera={{ position: [0, 0.5, isMobile ? 8.8 : 7.0], fov: 44 }}
           gl={{ alpha: true, antialias: true }}
           style={{ touchAction: 'pan-y' }}

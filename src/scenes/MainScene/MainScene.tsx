@@ -1,4 +1,4 @@
-import { useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { Environment, Float, Lightformer } from '@react-three/drei';
 import * as THREE from 'three';
@@ -73,17 +73,6 @@ function sampleCameraPath(
   outTarget.set(...last.target);
 }
 
-function detectActiveSection(): SectionKey {
-  const scrollPos = window.scrollY + window.innerHeight * 0.4;
-  for (let i = SECTION_IDS.length - 1; i >= 0; i--) {
-    const el = document.getElementById(SECTION_IDS[i]);
-    if (el && el.offsetTop <= scrollPos) {
-      return SECTION_IDS[i];
-    }
-  }
-  return 'home';
-}
-
 function ArchitecturalUniverse({
   isMobile,
   reducedMotion,
@@ -105,6 +94,33 @@ function ArchitecturalUniverse({
   const desiredTarget = useRef(new THREE.Vector3(0, 0.1, -5.0));
   const currentTarget = useRef(new THREE.Vector3(0, 0.1, -5.0));
   const dummyObj = useMemo(() => new THREE.Object3D(), []);
+  const layoutCache = useRef<{
+    scrollMax: number;
+    sections: { id: SectionKey; top: number }[];
+  }>({ scrollMax: 1, sections: [] });
+
+  useEffect(() => {
+    const measure = () => {
+      const scrollMax = Math.max(
+        1,
+        document.documentElement.scrollHeight - window.innerHeight
+      );
+      const sections: { id: SectionKey; top: number }[] = [];
+      for (const id of SECTION_IDS) {
+        const el = document.getElementById(id);
+        if (el) sections.push({ id, top: el.offsetTop });
+      }
+      layoutCache.current = { scrollMax, sections };
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(document.body);
+    window.addEventListener('resize', measure, { passive: true });
+    return () => {
+      ro.disconnect();
+      window.removeEventListener('resize', measure);
+    };
+  }, []);
 
   const particleCount = isMobile ? 110 : 420;
   const activeHelixCount = isMobile ? 14 : HELIX_COUNT;
@@ -123,12 +139,16 @@ function ArchitecturalUniverse({
     const dt = Math.min(delta, 0.05);
     const factor = reducedMotion ? 1 : 1 - Math.exp(-3.2 * dt);
 
-    const scrollMax = Math.max(
-      1,
-      document.documentElement.scrollHeight - window.innerHeight
-    );
+    const { scrollMax, sections } = layoutCache.current;
     const scrollProgress = Math.min(1, Math.max(0, window.scrollY / scrollMax));
-    const activeSection = detectActiveSection();
+    const scrollPos = window.scrollY + window.innerHeight * 0.4;
+    let activeSection: SectionKey = 'home';
+    for (let i = sections.length - 1; i >= 0; i--) {
+      if (sections[i].top <= scrollPos) {
+        activeSection = sections[i].id;
+        break;
+      }
+    }
 
     // Continuous Spline-Interpolated Camera Choreography
     sampleCameraPath(scrollProgress, desiredPos.current, desiredTarget.current);
@@ -362,12 +382,10 @@ function ArchitecturalUniverse({
           <group key={idx} position={pillar.pos} rotation={[0, pillar.rotY, 0]}>
             <mesh>
               <boxGeometry args={[0.74, pillar.height, 0.74]} />
-              <meshPhysicalMaterial
+              <meshStandardMaterial
                 color="#0f141e"
-                metalness={0.75}
-                roughness={0.24}
-                clearcoat={0.8}
-                clearcoatRoughness={0.16}
+                metalness={0.78}
+                roughness={0.22}
               />
             </mesh>
             <mesh position={[0, pillar.height / 2 + 0.06, 0]}>
@@ -448,7 +466,7 @@ export function MainScene({
     >
       <div className="fixed inset-0 z-0 pointer-events-none" aria-hidden="true">
         <Canvas
-          dpr={isMobile ? [1, 2] : [1, 1.6]}
+          dpr={isMobile ? [1, 1.5] : [1, 1.6]}
           camera={{ position: [0, 0.7, isMobile ? 10.6 : 8.6], fov: isMobile ? 52 : 45, near: 0.1, far: 80 }}
           gl={{
             antialias: true,
