@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-obsidian: #060709;
+    --bg-charcoal: #0b0d12;
+    --bg-elevated: #11141c;
+    --border-metallic: rgba(203, 213, 225, 0.14);
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --accent-platinum: #38bdf8;
+    --chrome-highlight: #e2e8f0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-obsidian);
+    color: var(--text-primary);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  body {
+    overflow-x: clip;
+    overscroll-behavior-y: none;
+    background-color: var(--bg-obsidian);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+  }
+
+  .font-mono-tech {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+/* Custom architectural scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #060709;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.5);
+}
+
+/* Subtle metallic surface utility */
+.surface-architectural {
+  background: linear-gradient(160deg, rgba(17, 20, 28, 0.88) 0%, rgba(10, 12, 17, 0.94) 100%);
+  border: 1px solid rgba(203, 213, 225, 0.14);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(16px);
+}
+
+.chrome-rule {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(203, 213, 225, 0.35), transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

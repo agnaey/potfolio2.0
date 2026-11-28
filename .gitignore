@@ -1,0 +1,6 @@
+node_modules/
+dist/
+legacy-backup/
+tsconfig.tsbuildinfo
+.DS_Store
+*.log
