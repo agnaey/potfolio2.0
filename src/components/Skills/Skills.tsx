@@ -180,8 +180,8 @@ export function Skills({
                           onClick={() => setSelectedSkill(skill)}
                           className={`group relative flex flex-col items-center justify-center gap-3 rounded-xl border p-4 text-center transition-all duration-300 cursor-pointer ${
                             isActive
-                              ? 'border-[#38bdf8]/70 bg-slate-800/70 shadow-[0_0_24px_rgba(56,189,248,0.16)] -translate-y-1'
-                              : 'border-slate-300/10 bg-[#0b0e14]/80 hover:border-slate-300/35 hover:-translate-y-1 hover:bg-slate-900/90'
+                              ? 'border-[#38bdf8]/70 bg-slate-800/35 shadow-[0_0_24px_rgba(56,189,248,0.16)] -translate-y-1'
+                              : 'border-slate-300/10 bg-[#0b0e14]/25 hover:border-slate-300/35 hover:-translate-y-1 hover:bg-slate-900/40'
                           }`}
                           aria-pressed={isActive}
                         >

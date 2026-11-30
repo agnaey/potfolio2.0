@@ -234,7 +234,7 @@ export function EducationScene({
         onPointerLeave={() => {
           dragStartX.current = null;
         }}
-        className="relative h-[340px] sm:h-[400px] w-full rounded-2xl border border-slate-300/15 bg-[#07090d]/45 overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.45)]"
+        className="relative h-[340px] sm:h-[400px] w-full rounded-2xl border border-slate-300/15 bg-transparent overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.25)]"
       >
         <Canvas
           frameloop={inView ? 'always' : 'demand'}

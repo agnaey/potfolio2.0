@@ -315,7 +315,7 @@ export function ProjectScene({
 
   return (
     <SceneErrorBoundary fallback={null}>
-      <div ref={ref} className="h-[300px] sm:h-[420px] lg:h-[480px] w-full rounded-2xl border border-slate-300/15 bg-[#07090d]/45 overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
+      <div ref={ref} className="h-[300px] sm:h-[420px] lg:h-[480px] w-full rounded-2xl border border-slate-300/15 bg-transparent overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.25)]">
         <Canvas
           frameloop={inView ? 'always' : 'demand'}
           dpr={isMobile ? [1, 1.5] : [1, 1.5]}
