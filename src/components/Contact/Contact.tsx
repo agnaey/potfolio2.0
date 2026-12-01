@@ -22,6 +22,8 @@ export function Contact() {
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
   const [error, setError] = useState<string | null>(null);
+  const [sending, setSending] = useState(false);
+  const [sentSuccess, setSentSuccess] = useState(false);
   const [mailtoLaunched, setMailtoLaunched] = useState(false);
   const [copied, setCopied] = useState(false);
 
@@ -68,9 +70,10 @@ export function Contact() {
     }
   };
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setError(null);
+    setSentSuccess(false);
     setMailtoLaunched(false);
 
     const trimmedName = name.trim();
@@ -88,13 +91,45 @@ export function Contact() {
       return;
     }
 
-    const subject = encodeURIComponent(`Portfolio Inquiry from ${trimmedName}`);
-    const body = encodeURIComponent(
-      `Name: ${trimmedName}\nEmail: ${trimmedEmail}\n\nMessage:\n${trimmedMessage}`
-    );
+    setSending(true);
+    try {
+      const response = await fetch(
+        `https://formsubmit.co/ajax/${encodeURIComponent(profileConfig.email)}`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            name: trimmedName,
+            email: trimmedEmail,
+            message: trimmedMessage,
+            _subject: `Portfolio Inquiry from ${trimmedName}`,
+            _template: 'table',
+          }),
+        }
+      );
 
-    window.location.href = `mailto:${profileConfig.email}?subject=${subject}&body=${body}`;
-    setMailtoLaunched(true);
+      const data = (await response.json()) as { success?: string | boolean; message?: string };
+      if (!response.ok || (data.success !== true && data.success !== 'true')) {
+        throw new Error(data.message || 'Could not send message via form service.');
+      }
+
+      setSentSuccess(true);
+      setName('');
+      setEmail('');
+      setMessage('');
+    } catch {
+      const subject = encodeURIComponent(`Portfolio Inquiry from ${trimmedName}`);
+      const body = encodeURIComponent(
+        `Name: ${trimmedName}\nEmail: ${trimmedEmail}\n\nMessage:\n${trimmedMessage}`
+      );
+      window.location.href = `mailto:${profileConfig.email}?subject=${subject}&body=${body}`;
+      setMailtoLaunched(true);
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -259,24 +294,30 @@ export function Contact() {
                 </p>
               )}
 
+              {sentSuccess && (
+                <p role="status" className="text-xs text-[#38bdf8]">
+                  Message sent successfully! Thank you for reaching out — I&apos;ll get back to you soon.
+                </p>
+              )}
+
               {mailtoLaunched && (
                 <p className="text-xs text-[#38bdf8]">
-                  Your default email application has been opened with a pre-filled draft to{' '}
-                  <span className="underline">{profileConfig.email}</span>. If it did not open,
-                  you can copy my email address directly on the left.
+                  Direct delivery was unavailable, so your default email app was opened with a
+                  pre-filled draft to <span className="underline">{profileConfig.email}</span>.
                 </p>
               )}
 
               <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-                <p className="text-[11px] text-slate-500">
-                  Opens your default email client (static portfolio — no server storage).
+                <p className="text-[11px] text-slate-400">
+                  Messages are sent directly to my inbox.
                 </p>
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-2.5 rounded-full bg-white px-7 py-3 text-xs font-semibold tracking-[0.16em] text-[#060709] uppercase transition-colors hover:bg-[#38bdf8] cursor-pointer"
+                  disabled={sending}
+                  className="inline-flex items-center gap-2.5 rounded-full bg-white px-7 py-3 text-xs font-semibold tracking-[0.16em] text-[#060709] uppercase transition-colors hover:bg-[#38bdf8] disabled:opacity-60 cursor-pointer"
                 >
                   <Send className="h-3.5 w-3.5" />
-                  <span>Compose Email</span>
+                  <span>{sending ? 'Sending...' : 'Send Message'}</span>
                 </button>
               </div>
             </form>
