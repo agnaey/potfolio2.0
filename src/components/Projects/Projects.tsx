@@ -122,8 +122,8 @@ export function Projects({
                 }
                 className={`surface-architectural group rounded-2xl p-5 text-left transition-all duration-300 cursor-pointer ${
                   isSelected
-                    ? 'border-[#38bdf8]/70 shadow-[0_0_28px_rgba(56,189,248,0.14)] -translate-y-1'
-                    : 'hover:border-slate-300/35 hover:-translate-y-1'
+                    ? 'border-[#38bdf8]/70 shadow-[0_0_28px_rgba(56,189,248,0.16)] -translate-y-1'
+                    : 'hover:border-[#38bdf8]/45 hover:shadow-[0_12px_32px_rgba(56,189,248,0.08)] hover:-translate-y-1'
                 }`}
               >
                 <div className="flex items-center justify-between mb-3">
@@ -151,6 +151,14 @@ export function Projects({
                       {tech}
                     </span>
                   ))}
+                </div>
+                <div className="mt-4 pt-3 border-t border-slate-300/10 flex items-center justify-between text-[11px] font-mono-tech tracking-[0.14em] uppercase">
+                  <span className={isSelected ? 'text-[#38bdf8]' : 'text-slate-400 group-hover:text-[#38bdf8] transition-colors'}>
+                    {isSelected ? 'Viewing Details' : 'Inspect Project'}
+                  </span>
+                  <span className={`transition-transform duration-300 ${isSelected ? 'text-[#38bdf8]' : 'text-slate-500 group-hover:text-[#38bdf8] group-hover:translate-x-0.5'}`}>
+                    {isSelected ? '●' : '→'}
+                  </span>
                 </div>
               </button>
             );

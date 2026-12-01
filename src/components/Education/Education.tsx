@@ -95,10 +95,10 @@ export function Education({
                   {/* Floating Metallic Panel */}
                   <div
                     onClick={() => setActiveId(item.id)}
-                    className={`surface-architectural rounded-2xl p-6 sm:p-8 transition-all duration-500 ease-out cursor-pointer ${
+                    className={`surface-architectural group rounded-2xl p-6 sm:p-8 transition-all duration-500 ease-out cursor-pointer ${
                       isActive
-                        ? 'border-[#38bdf8]/50 shadow-[0_24px_60px_rgba(56,189,248,0.08)]'
-                        : 'hover:border-slate-300/30 hover:-translate-y-0.5'
+                        ? 'border-[#38bdf8]/55 shadow-[0_24px_60px_rgba(56,189,248,0.1)]'
+                        : 'hover:border-[#38bdf8]/40 hover:-translate-y-0.5'
                     }`}
                   >
                     <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
@@ -111,8 +111,14 @@ export function Education({
                           {item.kind === 'experience' ? 'Experience' : 'Education'}
                         </span>
                       </div>
-                      <span className="font-mono-tech text-[11px] tracking-[0.2em] text-slate-500 uppercase">
-                        NODE 0{educationData.length - idx}
+                      <span
+                        className={`font-mono-tech text-[11px] tracking-[0.16em] uppercase transition-colors ${
+                          isActive
+                            ? 'text-[#38bdf8]'
+                            : 'text-slate-400 group-hover:text-[#38bdf8]'
+                        }`}
+                      >
+                        {isActive ? '● Focused in 3D' : 'Focus 3D View →'}
                       </span>
                     </div>
 

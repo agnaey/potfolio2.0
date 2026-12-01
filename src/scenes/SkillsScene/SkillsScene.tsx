@@ -275,6 +275,13 @@ export function SkillsScene({
         }}
         className="relative h-[380px] sm:h-[520px] w-full rounded-2xl border border-slate-300/15 bg-transparent overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.25)]"
       >
+        {/* Subtle Interactive Prompt Badge */}
+        <div className="pointer-events-none absolute top-3.5 left-3.5 z-10 inline-flex items-center gap-2 rounded-full border border-[#38bdf8]/30 bg-[#060709]/80 px-3 py-1 backdrop-blur-md">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#38bdf8] animate-pulse" />
+          <span className="font-mono-tech text-[10px] tracking-[0.16em] text-slate-200 uppercase">
+            Interactive 3D · Tap Any Skill
+          </span>
+        </div>
         <Canvas
           frameloop={inView ? 'always' : 'demand'}
           dpr={isMobile ? [1, 1.5] : [1, 1.5]}

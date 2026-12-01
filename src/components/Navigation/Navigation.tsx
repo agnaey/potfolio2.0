@@ -68,7 +68,11 @@ export function Navigation() {
           }}
           className="group flex items-center gap-3 text-sm font-semibold tracking-[0.22em] text-white uppercase"
         >
-          <span className="inline-block h-2 w-2 rounded-full bg-[#38bdf8] shadow-[0_0_12px_rgba(56,189,248,0.8)] transition-transform group-hover:scale-125" />
+          <img
+            src="favicon.svg"
+            alt="AV monogram logo"
+            className="h-7 w-7 rounded-lg shadow-[0_0_16px_rgba(56,189,248,0.22)] transition-transform duration-300 group-hover:scale-110"
+          />
           <span className="font-display">
             {profileConfig.firstName}
             <span className="text-slate-400 font-normal"> {profileConfig.lastName}</span>
