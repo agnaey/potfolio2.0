@@ -41,7 +41,7 @@ export const profileConfig: ProfileConfig = {
   portraitImage: 'images/me.jpeg',
   resumeUrl: 'images/resume.pdf',
   resumeFilename: 'Agnaey_Viswanath_Resume.pdf',
-  email: 'agnaeyvisanath8943@gmail.com',
+  email: 'agnaeyviswanath1234@gmail.com',
   phone: '+91 8943819966',
   location: 'Kannur, Kerala, India',
   socials: [
